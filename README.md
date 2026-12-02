@@ -24,7 +24,6 @@ Solutions to programming puzzles from
 ### Compile and run
 
 ```text
-cd year/day_#
 gcc -o part_# part_#.c
 ./part_#
 ```

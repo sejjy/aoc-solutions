@@ -8,14 +8,17 @@
 # Author: Jesse Mirabel <sejjymvm@gmail.com>
 # Date:   November 05, 2026
 
+CC="gcc"
+CFLAGS=("-O" "-Wall" "-W" "-pedantic" "-ansi" "-std=c99")
+
 usage() {
 	local script=${0##*/}
 	cat <<-EOF
-		$script: $script year day_# part_# [args...]
+		$script: $script year day_# part_# [args...|INPUT]
 		    Compile and run a single-file solution
 
-		    Special argument:
-		      @INPUT@   Use the input.txt file for the specified year and day_#
+		    Special Argument:
+		      INPUT     Use the input.txt file for the specified year and day_#
 	EOF
 }
 
@@ -63,8 +66,8 @@ main() {
 	# shellcheck disable=SC2064
 	trap "rm -f $outfile" EXIT
 
-	if gcc -O -Wall -W -pedantic -ansi -std=c99 -o "$outfile" "$infile"; then
-		if [[ ${args[*]} == "@INPUT@" ]]; then
+	if "$CC" "${CFLAGS[@]}" -o "$outfile" "$infile"; then
+		if [[ ${args[0]} == "INPUT" ]]; then
 			"$outfile" <"$input_txt"
 		else
 			"$outfile" "${args[@]}"

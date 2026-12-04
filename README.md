@@ -3,8 +3,6 @@
 Solutions to programming puzzles from
 [Advent of Code](https://adventofcode.com/).
 
-#
-
 ### Structure
 
 ```text
@@ -18,8 +16,6 @@ Solutions to programming puzzles from
 │   └── ... (other days)
 └── ... (other years)
 ```
-
-#
 
 ### Compile and run
 

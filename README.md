@@ -24,17 +24,8 @@ Solutions to programming puzzles from
 ### Compile and run
 
 ```text
-gcc -o part_# part_#.c
-./part_#
-```
-
-Example:
-
-```sh
-$ cd 2015/day_01
-$ gcc -o part_1 part_1.c
-$ ./part_1 < input.txt
-74
+$ gcc -o part_# part_#.c
+$ ./part_#
 ```
 
 You can also use the [car](./car) script to
@@ -44,15 +35,5 @@ You can also use the [car](./car) script to
 from the project root directory:
 
 ```text
-./car year day_# part_# [+in]
-```
-
-> Pass "+in" as an argument to automatically use the input file of the given
-  year and day_#.
-
-Example:
-
-```sh
-$ ./car 2015 1 1 +in
-74
+$ ./car year day_# part_# [+in]
 ```
